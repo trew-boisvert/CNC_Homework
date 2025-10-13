@@ -1,0 +1,65 @@
+%
+O00081
+N1 G20
+N3 G40 G54 G80 G97 G99
+(ROUGHING WITH TOOL 1)
+N5 T0100 M41
+N7 G50 S3500
+N9 G97 S500 M03
+N11 G00 G54 X1.7 Z0.25 T0101 M08
+N13 G96 S600
+N15 G99 G01 Z0.005 F0.010
+N17 X-0.05
+N19 U0.05 W0.05
+N21 G00 X1.7
+N23 Z0
+N25 G01 X-0.05
+N27 U0.05 W0.05
+N29 G00 X1.7 Z0.25
+N31 G96 S700
+N33 X1.405
+N35 G01 Z-2.2
+N37 U0.05 W0.05
+N39 G00 Z0.25
+N41 X1.125
+N43 G01 Z-1.495
+N45 U0.05 W0.05
+N47 G00 Z0.25
+N49 X0.875
+N51 G01 Z-1.375
+N53 U0.05 W0.05
+N55 G00 Z0.25
+N57 X0.655
+N59 G01 Z-1.25
+N61 U0.05 W0.05
+N63 G00 Z0.25
+N65 X0.405
+N67 G01 Z-0.3125
+N69 U0.05 W0.05
+N71 G00 Z0.25
+N73 G00 X1.7 Z0.25
+N75 G28 U0
+N77 G28 W0 M05
+(END ROUGHING)
+(INSERT YOUR CODE FOR FINISHING HERE)
+(USE TOOL 2, 700 SFM, .006 IN/REV)
+N80 G00 X0.0 Z0.1 (rapid move to just in front of part)
+N90 G01 Z0.0 F0.006 (start finishing at correct feed rate)
+N100 X0.3125 (cut to start of first curve)
+N110 G03 X0.375 Z-0.0625 R0.0625 (cut first curve, position 2 to 3)
+N120 G01 Z-0.3125 (cut along axis to position 4)
+N130 G02 X0.4375 Z-0.375 R0.0625 (cut second curve, from position 4 to 5)
+N140 G03 X0.625 Z-0.4375 R0.0625 (cut third curve, from position 5 to 6)
+N150 G01 Z-1.25 (cut along axis to position 7)
+N160 G02 X0.875 Z-1.5 R0.25 (cut fourth curve, from position 7 to 8)
+N170 G03 X1.375 Z-1.625 R0.125 (cut fifth curve, from position 8 to 9)
+N180 G01 Z-2.2 (cut along axis to end of part, and a little extra for the parting tool)
+N190 N580 X1.5 G40 (cancel TNR, pull away from part in X)
+N200 G00 Z0.25 (retreat to front of part again)
+N210 G28 U0 (rapid to X machine home)
+N220 G28 W0 M05 (rapid to Z machine home)
+N790 M30 (fin)
+
+
+
+%
